@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}
+    Home Page
+{% endblock %}
+
+{% block content %}
+
+    <h2>Available Items</h2>
+
+    {% if items %}
+
+        <ul>
+            {% for item in items %}
+
+                <li>
+                    <h3>{{ item.name }}</h3>
+
+                    <p>
+                        {{ item.description|truncate_words:4 }}
+                    </p>
+
+                    {% if item.available %}
+                        <p style="color: green;">Available</p>
+                    {% else %}
+                        <p style="color: red;">Not Available</p>
+                    {% endif %}
+                </li>
+
+            {% endfor %}
+        </ul>
+
+    {% else %}
+        <p>No items available.</p>
+    {% endif %}
+
+{% endblock %}
