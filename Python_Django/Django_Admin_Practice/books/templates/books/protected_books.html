@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Protected Book List</title>
+</head>
+<body>
+
+    <h1>Protected Book List</h1>
+
+    <p>Welcome! You are successfully logged in.</p>
+
+    <ul>
+        {% for book in books %}
+            <li>
+                {{ book.title }} - {{ book.author }}
+            </li>
+        {% empty %}
+            <li>No books available.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
