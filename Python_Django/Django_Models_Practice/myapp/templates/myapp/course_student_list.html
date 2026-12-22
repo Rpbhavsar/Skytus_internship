@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course and Student Details</title>
+</head>
+<body>
+
+    <h1>Course and Student Details</h1>
+
+    {% for course in courses %}
+
+        <h2>Course: {{ course.name }}</h2>
+
+        <h3>Registered Students</h3>
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+            </tr>
+
+            {% for student in course.students.all %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.age }}</td>
+                    <td>{{ student.email }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">No students registered.</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+    {% empty %}
+        <p>No courses available.</p>
+    {% endfor %}
+
+</body>
+</html>
